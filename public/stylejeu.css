@@ -1,0 +1,269 @@
+* {
+    cursor: url("img/rouge bleu.png"), auto;
+}
+
+body {
+    background: red;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(10, 120px);
+    grid-gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    width: 120px;
+    height: 160px; 
+    background: #c6f8ff;
+    border-radius: 20px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .5s;
+    transition:all ease .2s;
+    
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+
+.front {
+    background-size: cover;
+    background-position: center;
+    /* Ne pas mettre de background blanc ni de transform ici */
+}
+
+.back {
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+   /*  transform: rotate(270deg); */
+    color: red;
+    font-size: 20px;
+    writing-mode: vertical-rl;
+text-orientation:sideways-right;
+  /*   width: 40%;
+    height: 140%; */
+}
+
+.card.flipped .back {
+    visibility: hidden;
+}
+
+
+/* La rotation doit être appliquée uniquement quand la carte est retournée */
+.card .front {
+    /* rien ici, voir ci-dessus */
+}
+.card.flipped .front {
+    transform: rotateY(180deg);
+}
+
+/* Popup BRAVO */
+#popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+}
+
+#popup.show {
+    visibility: visible;
+}
+
+.popup-box {
+    background: red;
+    padding: 60px;
+    text-align: center;
+    border-radius: 80px;
+    max-width: 800px;
+}
+
+.popup-title {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 130px;
+    color: #c6f8ff;
+}
+
+.btn {
+    background: #c6f8ff;
+    color: red;
+    border: none;
+    padding: 18px 40px;
+    margin-top: 25px;
+    border-radius: 40px;
+    font-size: 22px;
+    font-family: "paysage";
+    font-weight: 900;
+    font-style: normal;
+    
+}
+
+/* 
+.chapeau-a {
+    background-image: url("motifs/1A.png");
+}
+.chapeau-b {
+    background-image: url("motifs/1B.png");
+}
+
+.pinceau-a {
+    background-image: url("motifs/2A.png");
+}
+.pinceau-b {
+    background-image: url("motifs/2B.png");
+}
+
+.pompier-a {
+    background-image: url("motifs/3A.png");
+}
+.pompier-b {
+    background-image: url("motifs/3B.png");
+}
+
+.fourmis-a {
+    background-image: url("motifs/4A.png");
+}
+.fourmis-b {
+    background-image: url("motifs/4B.png");
+}
+
+.chalet-a {
+    background-image: url("motifs/5A.png");
+}
+.chalet-b {
+    background-image: url("motifs/5B.png");
+}
+
+.portefeuille-a {
+    background-image: url("motifs/6A.png");
+}
+.portefeuille-b {
+    background-image: url("motifs/6B.png");
+}
+
+.mortpion-a {
+    background-image: url("motifs/7A.png");
+}
+.mortpion-b {
+    background-image: url("motifs/7B.png");
+}
+
+.cartable-a {
+    background-image: url("motifs/8A.png");
+}
+.cartable-b {
+    background-image: url("motifs/8B.png");
+}
+
+.rideau-a {
+    background-image: url("motifs/9A.png");
+}
+.rideau-b {
+    background-image: url("motifs/9B.png");
+}
+
+.départ-a {
+    background-image: url("motifs/10A.png");
+}
+.départ-b {
+    background-image: url("motifs/10B.png");
+}
+
+.sirene-a {
+    background-image: url("motifs/11A.png");
+}
+.sirene-b {
+    background-image: url("motifs/11B.png");
+}
+
+.rateau-a {
+    background-image: url("motifs/12A.png");
+}
+.rateau-b {
+    background-image: url("motifs/12B.png");
+}
+
+.coussin-a {
+    background-image: url("motifs/13A.png");
+}
+.coussin-b {
+    background-image: url("motifs/13B.png");
+}
+
+.millefeuille-a {
+    background-image: url("motifs/14A.png");
+}
+.millefeuille-b {
+    background-image: url("motifs/14B.png");
+}
+
+.citron-a {
+    background-image: url("motifs/15A.png");
+}
+.citron-b {
+    background-image: url("motifs/15B.png");
+}
+
+.boisson-a {
+    background-image: url("motifs/16A.png");
+}
+.boisson-b {
+    background-image: url("motifs/16B.png");
+}
+
+.bricole-a {
+    background-image: url("motifs/17A.png");
+}
+.bricole-b {
+    background-image: url("motifs/17B.png");
+}
+
+.poirreau-a {
+    background-image: url("motifs/18A.png");
+}
+.poirreau-b {
+    background-image: url("motifs/18B.png");
+}
+
+.vernis-a {
+    background-image: url("motifs/19A.png");
+}
+.vernis-b {
+    background-image: url("motifs/19B.png");
+}
+
+.page-a {
+    background-image: url("motifs/20A.png");
+}
+.page-b {
+    background-image: url("motifs/20B.png");
+}
+
+ */

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Règles du jeu</title>
+  <style>
+    :root{
+      --bg: #ABFFFF;     /* fond */
+      --red: #E30000;    /* texte rouge */
+      --maxw: 1200px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--red);
+    }
+
+    /* Chaque “image” = une slide */
+    .slide{
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(24px, 5vw, 72px);
+    }
+
+    /* Deux types de layout : centré (page 1) et texte à gauche (pages 2-5) */
+    .center{
+      text-align: center;
+      max-width: var(--maxw);
+      width: 100%;
+    }
+
+    .left{
+      max-width: var(--maxw);
+      width: 100%;
+      align-self: flex-start;
+      margin-top: clamp(40px, 7vh, 90px);
+    }
+
+    /* Typo */
+    .big-center{
+      font-weight: 700;
+      line-height: 1.12;
+      font-size: clamp(2.2rem, 5vw, 4.8rem);
+    }
+
+    .big-center .emph{
+      display: inline-block;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      font-weight: 800;
+    }
+
+    .title{
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 0 clamp(14px, 2vh, 22px) 0;
+      font-size: clamp(2.4rem, 6vw, 5.4rem);
+    }
+
+    .text{
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.18;
+      font-size: clamp(1.25rem, 3.2vw, 2.6rem);
+    }
+
+    .text + .text{ margin-top: .35em; }
+
+    .bullets{
+      margin: .45em 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .bullets li{
+      margin: .2em 0;
+    }
+    .bullets li::before{
+      content: "▶ ";
+      font-weight: 900;
+    }
+
+    .example{
+      font-style: italic;
+      font-weight: 800;
+    }
+
+    /* (Option) petit séparateur si tu scrolles */
+    .slide:not(:last-child){
+      border-bottom: 0px solid rgba(0,0,0,.06);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page 1 -->
+  <section class="slide">
+    <div class="center big-center">
+      <div>Le jeu est basé sur le thème de la</div>
+      <div>lisibilité.</div>
+      <br />
+      <div>Ton objectif principal est de</div>
+      <div class="emph">retrouver toutes les paires de</div>
+      <div class="emph">motifs.</div>
+    </div>
+  </section>
+
+  <!-- Page 2 -->
+  <section class="slide">
+    <div class="left">
+      <h1 class="title">Étape 1: Trouver les paires</h1>
+
+      <p class="text">Appuie sur jouer</p>
+      <p class="text">Clique sur les cartes pour les retourner.</p>
+      <p class="text">Lorsque tu trouves une paire identique, deux choix</p>
+      <p class="text">s’offrent à toi :</p>
+
+      <ul class="text bullets">
+        <li>Continuer à chercher les autres paires.</li>
+        <li>Découvrir l’énigme cachée derrière cette paire.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Page 3 -->
+  <section class="slide">
+    <div class="left">
+      <h1 class="title">Étape 2: Choix continuer</h1>
+      <p class="text">Tu poursuis simplement la</p>
+      <p class="text">recherche des autres paires.</p>
+    </div>
+  </section>
+
+  <!-- Page 4 -->
+  <section class="slide">
+    <div class="left">
+      <h1 class="title">Étape 3: Choix énigme</h1>
+
+      <p class="text">Clique sur l’option correspondante et place-toi face à</p>
+      <p class="text">l’écran du projecteur.Tu verras ta silhouette en rouge.</p>
+      <br />
+
+      <p class="text">En observant bien, ta silhouette te révèle une image ca-</p>
+      <p class="text">chée derrière le motif.Cette image fait partie d’un ré-</p>
+      <p class="text">bus.</p>
+
+      <p class="text example">Exemple : lit + corne = licorne.</p>
+      <br />
+
+      <p class="text">Le motif de la paire t’aide à trouver le mot.</p>
+      <p class="text example">Exemple : un arc-en-ciel aurait pu être un indice pour le</p>
+      <p class="text example">mot « licorne ».</p>
+    </div>
+  </section>
+
+  <!-- Page 5 -->
+  <section class="slide">
+    <div class="left">
+      <h1 class="title">Étape 4: Trouver le mot</h1>
+
+      <p class="text">Une fois que tu penses avoir trouvé le mot du rébus,</p>
+      <p class="text">dis-le dans le micro.</p>
+      <p class="text">Si la réponse est correcte, ton score se met à jour</p>
+      <p class="text example">Exemple : 1/20</p>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Segmentation - Masque d'images</title>
+    
+    <!-- P5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    
+    <!-- ML5.js -->
+    <script src="https://unpkg.com/ml5@1.0.2/dist/ml5.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+  <script src="recepteur2.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+           
+            font-family: Arial, sans-serif;
+            background:url(pinceau-back.jpg) no-repeat center center;
+            background-size: cover;
+        }
+        
+        main {
+            text-align: center;
+        }
+        
+        #instructions {
+            color: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: rgba(193, 0, 0, 0.5);
+            border-radius: 10px;
+            display:none;
+        }
+        
+        canvas {
+            display: block;
+            margin: 0 auto;
+            background:url(pinceau-back.jpg) no-repeat center center;
+            background-size: cover;
+            mix-blend-mode: exclusion;
+            width:100vw;
+            height:100vh;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div id="instructions">
+            <h1>Body Segmentation - Masque d'images</h1>
+            <p>Bougez devant la caméra pour révéler l'image cachée !</p>
+            <p id="status">Chargement du modèle...</p>
+        </div>
+    </main>
+    
+<!--     <script src="sketch.js"></script> -->
+</body>
+</html>
